@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+</head>
+<body>
+	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+
+<section class="partnership-hero">
+    <div class="pattern-overlay"></div>
+    
+    <div class="container">
+        <div class="hero-flex-layout">
+            
+            <div class="hero-content gs-fade-up">
+               
+                
+                <h1>Build Your Vision on a <br><span>Strong Partnership Foundation.</span></h1>
+                
+                <p>
+                    Navigating structured agreements and compliance shouldn't be overwhelming. 
+                    Alliance Associates handles the legal, financial, and operational frameworks 
+                    so you and your partners can focus on growth. 
+                </p>
+
+                <div class="hero-cta-area">
+                    <a href="#enquire" class="btn-alliance-red">Start Your Partnership</a>
+                    
+                </div>
+            </div>
+
+            <div class="hero-graphic gs-reveal-right">
+    <div class="partnership-box">
+        <div class="box-inner">
+            <div class="box-header">
+                <i class="fa-solid fa-handshake-angle"></i>
+                <h4>Also Get Absolutely Free</h4>
+            </div>
+            
+            <div class="partnership-inclusion-icons">
+                <div class="inc-card">
+                    <div class="icon-circle">
+                        <i class="fa-solid fa-file-contract"></i>
+                    </div>
+                    <span>Deed Drafting</span>
+                </div>
+                <div class="inc-operator">+</div>
+                <div class="inc-card">
+                    <div class="icon-circle">
+                        <i class="fa-solid fa-id-card"></i>
+                    </div>
+                    <span>PAN & TAN</span>
+                </div>
+            </div>
+
+            <div class="partnership-footer-box">
+                <div class="price-side">
+                    <small>Registration @</small>
+                    <strong>₹1,999/-</strong>
+                </div>
+                <div class="divider-line"></div>
+                <div class="stat-side">
+                    <div class="mini-stat">
+                        <strong>10+</strong>
+                        <span>Days Avg.</span>
+                    </div>
+                    <div class="mini-stat">
+                        <strong>100%</strong>
+                        <span>Online</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="partnership-flash-cta">
+                <span>Get Started @ <s>₹499</s> <strong>₹0.00</strong> for Consultation</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+    :root {
+        --alliance-navy: #050a12;
+        --alliance-red: #d30a11;
+        --pure-white: #ffffff;
+        --soft-text: rgba(255, 255, 255, 0.7);
+    }
+
+    .partnership-hero {
+        background-color: var(--alliance-navy);
+        /* Adjusted Height */
+        height: 60vh; 
+        min-height: 550px; /* Ensures content doesn't break on small screens */
+        display: flex;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+        color: var(--pure-white);
+        font-family: 'Segoe UI', Roboto, sans-serif;
+        padding: 0; /* Vertical centering handled by flex and height */
+    }
+
+    .pattern-overlay {
+        position: absolute;
+        top: 0; right: 0; width: 60%; height: 100%;
+        background: radial-gradient(circle at 80% 20%, rgba(211, 10, 17, 0.1) 0%, transparent 60%);
+        z-index: 1;
+    }
+
+    .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 5%;
+        position: relative;
+        z-index: 5;
+    }
+
+    .hero-flex-layout {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 60px;
+    }
+
+    .hero-content { flex: 1.3; }
+
+    /* Badge */
+    .badge-premium {
+        display: inline-flex;
+        align-items: center;
+        gap: 12px;
+        background: rgba(255,255,255,0.05);
+        border: 1px solid rgba(255,255,255,0.1);
+        padding: 8px 18px;
+        border-radius: 50px;
+        margin-bottom: 20px; /* Reduced for 60vh */
+    }
+    .badge-premium i { color: var(--alliance-red); }
+    .badge-premium span { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; }
+
+    /* Typography */
+    .hero-content h1 {
+        font-size: 3rem; /* Slightly reduced for tighter height */
+        line-height: 1.1;
+        font-weight: 800;
+        margin-bottom: 20px;
+    }
+    .hero-content h1 span { color: var(--alliance-red); }
+
+    .hero-content p {
+        font-size: 1.1rem; /* Slightly reduced */
+        color: var(--soft-text);
+        line-height: 1.6;
+        margin-bottom: 30px; /* Reduced for 60vh */
+        max-width: 600px;
+    }
+
+    /* Buttons */
+    .hero-cta-area { display: flex; align-items: center; gap: 40px; }
+    .btn-alliance-red {
+        background-color: var(--alliance-red);
+        color: #fff;
+        padding: 16px 32px;
+        border-radius: 4px;
+        text-decoration: none;
+        font-weight: 700;
+        transition: 0.3s;
+        box-shadow: 0 10px 30px rgba(211, 10, 17, 0.2);
+    }
+    .btn-alliance-red:hover { background-color: #b3080e; transform: translateY(-3px); }
+
+    .expert-contact { display: flex; flex-direction: column; }
+    .expert-contact small { color: var(--soft-text); font-size: 0.8rem; text-transform: uppercase; }
+    .expert-contact a { color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; }
+
+    /* Graphic Box */
+    /* .hero-graphic { flex: 0.7; display: flex; justify-content: flex-end; }
+    .partnership-box {
+        background: rgba(255,255,255,0.03);
+        backdrop-filter: blur(15px);
+        border: 1px solid rgba(255,255,255,0.1);
+        padding: 40px; 
+        border-radius: 12px;
+        width: 100%;
+        max-width: 350px;
+        box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+    }
+    .box-inner i { font-size: 2.5rem; color: var(--alliance-red); margin-bottom: 20px; display: block; }
+    .box-inner h4 { font-size: 1.3rem; margin-bottom: 15px; color: #fff; }
+    .mini-checklist { list-style: none; padding: 0; }
+    .mini-checklist li { 
+        display: flex; align-items: center; gap: 12px; 
+        font-size: 0.9rem; color: var(--soft-text); margin-bottom: 12px;
+    }
+    .mini-checklist i { font-size: 0.8rem; color: var(--alliance-red); margin: 0; } */
+
+
+     /* --- Partnership Box Styling --- */
+.partnership-box {
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.842);
+    padding: 45px 40px;
+    border-radius: 24px;
+    width: 100%;
+    max-width: 420px;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.5);
+    text-align: center;
+}
+
+.box-header i { font-size: 3.5rem; color: var(--alliance-red); margin-bottom: 12px; display: block; }
+.box-header h4 { font-size: 1.1rem; font-weight: 700; color: #fff; margin-bottom: 25px; }
+
+/* --- Inclusions Grid --- */
+.partnership-inclusion-icons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.icon-circle {
+    width: 60px;
+    height: 60px;
+    background: #ffffff;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--alliance-red);
+    font-size: 1.7rem;
+    margin: 0 auto 10px;
+}
+
+.inc-card span { font-size: 0.95rem; color: #fff; font-weight: 600; text-transform: uppercase; display: block; }
+.inc-operator { font-size: 1.4rem; color: #fff; font-weight: 300; }
+
+/* --- Footer Price & Stats --- */
+.partnership-footer-box {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 25px;
+    margin-bottom: 20px;
+}
+
+.price-side small { display: block; font-size: 1rem; color: rgba(255,255,255,0.6); }
+.price-side strong { font-size: 2rem; color: #fff; font-weight: 800; }
+
+.divider-line { width: 2px; height: 45px; background: rgba(255, 255, 255, 0.861); }
+
+.mini-stat strong { display: block; color: var(--alliance-red); font-size: 1.2rem; }
+.mini-stat span { font-size: 0.9rem; color: rgba(255, 255, 255, 0.708); }
+
+/* --- Flash CTA --- */
+.partnership-flash-cta {
+   background: #f9f8f8; /* Matches the vibrant yellow in reference image_fec680 */
+    padding: 10px 18px;
+    border-radius: 8px;
+    color: #000;
+    font-weight: 700;
+    font-size: 0.9rem;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 5px 15px rgba(255, 193, 7, 0.3);
+}
+
+
+    @media (max-width: 992px) {
+        .partnership-hero { height: auto; padding: 60px 0; }
+        .hero-flex-layout { flex-direction: column; text-align: center; }
+        .hero-content h1 { font-size: 2.5rem; }
+        .hero-content p { margin: 0 auto 40px; }
+        .hero-cta-area { flex-direction: column; gap: 25px; }
+        .hero-graphic { justify-content: center; width: 100%; }
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const tl = gsap.timeline();
+        tl.from(".gs-fade-up", { opacity: 0, y: 30, duration: 1, ease: "power2.out" })
+          .from(".gs-reveal-right", { opacity: 0, x: 50, duration: 1, ease: "power2.out" }, "-=0.6");
+    });
+</script>
+</body>
+</html>

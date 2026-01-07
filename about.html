@@ -1,0 +1,2199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Document</title>
+</head>
+<body>
+	
+	
+ 			<nav class="navbar">
+    <a href="index.html" class="nav-brand">
+        <img src="img/Allince.png">
+        <div>
+            <div class="brand-top">Alliance</div>
+            <div class="brand-bottom">Associates</div>
+        </div>
+    </a>
+
+    <ul class="nav-tabs">
+        <li><a href="about.html">About Us</a></li>
+        <li class="dropdown">
+            <a href="#">Start Business <i class="fa-solid fa-chevron-down drop-icon"></i></a>
+            <ul class="dropdown-menu">
+                <li><a href="cf.html">Company Formation</a></li>
+                <li><a href="part.html">Partnership Formation</a></li>
+                <li><a href="opc.html">OPC, LLP, PVT LTD</a></li>
+            </ul>
+        </li>
+        <li class="dropdown">
+            <a href="#">Manage Business<i class="fa-solid fa-chevron-down drop-icon"></i></a>
+             <ul class="dropdown-menu">
+                <li><a href="acct.html">Accounting & ITR Fillings</a></li>
+                <li><a href="roc.html">RoC Fillings</a></li>
+                <li><a href="pf.html">PF & ESIC & PT Fillings</a></li>
+                <li><a href="tds.html">GST & TDS Fillings</a></li>
+            </ul>
+        </li>
+        <li class="dropdown">
+            <a href="#">Protect Business <i class="fa-solid fa-chevron-down drop-icon"></i></a>
+            <ul class="dropdown-menu">
+                <li><a href="tp.html">Third-Party Audits</a></li>
+                <li><a href="md.html">Mock Drills</a></li>
+                <li><a href="so.html">Second Opinions</a></li>
+            </ul>
+        </li>
+    </ul>
+
+    <div class="nav-right">
+        <a href="contacts.html" class="btn-contact">CONTACT US</a>
+    </div>
+
+    <div class="menu-toggle" id="menuToggle">
+    <span></span>
+    <span></span>
+    <span></span>
+</div>
+
+</nav>
+
+<!-- SIDEBAR -->
+<div class="sidebar" id="sidebar">
+    <div class="sidebar-header sidebar-brand">
+    <div class="sidebar-logo">
+        <img src="img/Allince.png" alt="Alliance Logo">
+        <div class="sidebar-brand-text">
+            <span class="sidebar-brand-top">Alliance</span>
+            <span class="sidebar-brand-bottom">Associates</span>
+        </div>
+    </div>
+
+    <span class="sidebar-close" id="closeSidebar">&times;</span>
+</div>
+
+
+    <ul>
+        <li><a href="about.html">About Us</a></li>
+
+        <li>
+            <a href="#" onclick="toggleDropdown('sb1', this)">
+                Start Business <i class="fa-solid fa-chevron-down"></i>
+            </a>
+            <div class="sidebar-dropdown" id="sb1">
+                <a href="cf.html">Company Formation</a>
+                <a href="part.html">Partnership Formation</a>
+                <a href="opc.html">OPC, LLP, PVT LTD</a>
+            </div>
+        </li>
+
+        <li>
+            <a href="#" onclick="toggleDropdown('sb2', this)">
+                Manage Business <i class="fa-solid fa-chevron-down"></i>
+            </a>
+            <div class="sidebar-dropdown" id="sb2">
+                <a href="acct.html">Accounting & ITR Fillings</a>
+                <a href="roc.html">RoC Fillings</a>
+                <a href="pf.html">PF & ESIC & PT Fillings</a>
+                <a href="tds.html">GST & TDS Fillings</a>
+            </div>
+        <li>
+            <a href="#" onclick="toggleDropdown('sb2', this)">
+                Protect Business <i class="fa-solid fa-chevron-down"></i>
+            </a>
+            <div class="sidebar-dropdown" id="sb2">
+                <a href="tp.html">Third-Party Audits</a>
+                <a href="md.html">Mock Drills</a>
+                <a href="so.html">Second Opinions</a>
+            </div>
+        </li>
+
+        <li><a href="contacts.html">Contact Us</a></li>
+    </ul>
+</div>
+
+<div class="overlay" id="overlay"></div>
+
+<style>
+:root {
+    --bg-navy: #050a12;
+    --bg-dark-grad: linear-gradient(90deg, #050a12, #070d18);
+    --accent-red: #e63946;
+    --nav-white: #ffffff;
+    --text-light: #f8f9fa;
+}
+
+/* ================= BASE ================= */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg-navy);
+    color: var(--text-light);
+}
+
+/* ================= NAVBAR (DESKTOP LIKE IMAGE) ================= */
+.navbar {
+    background: var(--bg-dark-grad);
+    height: 80px;
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    padding: 0 10px;
+    box-shadow: 0 2px 15px rgba(0,0,0,0.1);
+}
+
+/* BRAND */
+.nav-brand {
+    display: flex;
+    align-items: center;
+	margin-left: 0px;
+    text-decoration: none;
+}
+
+.nav-brand img {
+    height: 60px;
+    margin-right: 10px;
+}
+
+.brand-top {
+    font-size: 20px;
+    font-weight: 800;
+    color: white;
+	letter-spacing: 0.5px;
+	
+}
+
+.brand-bottom {
+    font-size: 20px;
+	font-weight: 800;
+    color: white;
+}
+
+/* CENTER MENU */
+.nav-tabs {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 40px;
+    margin: 0;
+    padding: 0;
+}
+
+.nav-tabs li a {
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    font-size: 0.95rem;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    position: relative;
+    padding: 8px 0;
+	transition: color 0.3s ease;
+}
+
+.nav-tabs li a::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 0;
+    left: 50%;
+    background-color: var(--accent-red);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+    transform: translateX(-50%);
+}
+
+.nav-tabs li a:hover {
+    color: var(--accent-red);
+}
+
+.nav-tabs li a:hover::after {
+    width: 100%;
+}
+
+/* DESKTOP DROPDOWN */
+.dropdown {
+    position: relative;
+}
+
+.drop-icon {
+    font-size: 0.7rem;
+    margin-left: 5px;
+    transition: transform 0.3s ease;
+}
+
+.dropdown-menu {
+    position: absolute;
+    top: 150%;
+    left: 30;
+    background: var(--bg-navy);
+    list-style: none;
+    padding: 15px 0px;
+	margin: 0px;
+    min-width: 250px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        border-top: 0.5px solid var(--accent-red);
+        opacity: 0;
+        visibility: hidden;
+        transform: translateY(15px);
+        transition: all 0.3s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.dropdown:hover .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.dropdown:hover .drop-icon {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu li a {
+    display: block;
+    padding: 12px 25px;
+    font-size: 0.95rem;
+    color: white;
+	text-transform: uppercase !important;
+        font-weight: 500 !important;
+        transition: all 0.3s ease ;
+}
+
+.dropdown-menu li a:hover {
+    background: rgba(255,255,255,0.05);
+    color: var(--accent-red);
+}
+
+/* CONTACT BUTTON */
+.nav-right {
+    display: flex;
+}
+
+.btn-contact {
+    background: white;
+    color: #050a12;
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+	 border: 2px solid var(--bg-navy);
+}
+
+.btn-contact:hover {
+    background: transparent;
+    color: white;
+   
+}
+
+/* MOBILE ICON */
+/* ================= MOBILE HAMBURGER (CLEAN & PREMIUM) ================= */
+
+/* ================= PIXEL-PERFECT MOBILE HAMBURGER ================= */
+
+/* ================= PREMIUM HAMBURGER (MOBILE / TAB ONLY) ================= */
+
+.menu-toggle {
+    display: none;
+    width: 28px;
+    padding: 6px 0;
+    cursor: pointer;
+    
+    flex-direction: column;
+    z-index: 2100;
+}
+
+/* BARS */
+.menu-toggle span {
+    display: block;
+    width: 100%;
+    height: 3px;
+    background: #ffffff;
+    border-radius: 999px;
+    margin-bottom: 8px;   /* ✅ REAL spacing (mobile-safe) */
+    transition:
+        transform 0.45s cubic-bezier(.68,-0.55,.27,1.55),
+        opacity 0.3s ease;
+}
+
+/* remove margin from last bar */
+.menu-toggle span:last-child {
+    margin-bottom: 0;
+}
+
+/* OPEN → X */
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(11px) rotate(135deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+    transform: scale(0);
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-11px) rotate(-135deg);
+}
+
+/* MOBILE ONLY */
+@media (max-width: 992px) {
+    .menu-toggle {
+        display: flex;
+        margin-left: auto;
+    }
+}
+
+
+
+/* ================= SIDEBAR (MORE GAP & PREMIUM) ================= */
+.sidebar {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 300px;
+    height: 100%;
+    background: linear-gradient(180deg, #070f1f, #020409);
+    padding: 30px 26px;
+    transition: 0.45s cubic-bezier(.77,0,.18,1);
+    z-index: 2000;
+}
+
+/* ================= SIDEBAR LINK FIX ================= */
+.sidebar a {
+    text-decoration: none !important;
+}
+
+.sidebar a::after {
+    display: none !important;
+}
+
+
+.sidebar.active {
+    left: 0;
+}
+
+.sidebar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 35px;
+}
+
+.sidebar-header h3 {
+    font-size: 16px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+}
+
+.sidebar-close {
+    font-size: 1.6rem;
+    cursor: pointer;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+}
+
+.sidebar ul li {
+    margin-bottom: 26px;
+}
+
+.sidebar ul li > a {
+    color: white;
+    text-decoration: none;
+    font-size: 0.95rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.sidebar ul li > a:hover {
+    color: var(--accent-red);
+}
+
+/* Sidebar Dropdown */
+.sidebar-dropdown {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.4s ease;
+    padding-left: 14px;
+    margin-top: 14px;
+	text-transform: uppercase;
+	
+}
+
+.sidebar-dropdown a {
+    display: block;
+    font-size: 0.85rem;
+    margin: 14px 0;
+    color: #d6d6d6;
+}
+
+.sidebar-dropdown a:hover {
+    color: var(--accent-red);
+}
+
+/* ================= SIDEBAR BRAND ================= */
+
+.sidebar-brand {
+    margin-bottom: 45px;
+}
+
+.sidebar-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar-logo img {
+    height: 42px;
+}
+
+.sidebar-brand-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.1;
+}
+
+.sidebar-brand-top {
+    font-size: 17px;
+    font-weight: 800;
+    color: white;
+    letter-spacing: 0.5px;
+}
+
+.sidebar-brand-bottom {
+    font-size: 17px;
+    color:  white;
+    font-weight: 800;
+}
+
+
+
+/* OVERLAY */
+.overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    opacity: 0;
+    visibility: hidden;
+    transition: 0.3s;
+    z-index: 1500;
+}
+
+.overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* RESPONSIVE */
+
+
+
+/* ================= MOBILE TOGGLE RIGHT ALIGN FIX ================= */
+@media (max-width: 992px) {
+    .navbar {
+        display: flex;            /* override grid ONLY on mobile */
+        align-items: center;
+    }
+
+    .menu-toggle {
+		display: flex;
+        margin-left: auto;        /* pushes hamburger to right */
+    }
+}
+
+@media (max-width: 992px) {
+    .nav-tabs,
+    .nav-right {
+        display: none;
+    }
+    .menu-toggle {
+        display: block;
+    }
+    .navbar {
+        grid-template-columns: auto auto;
+        padding: 0 20px;
+    }
+}
+</style>
+
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+const closeSidebar = document.getElementById("closeSidebar");
+
+menuToggle.onclick = () => {
+    sidebar.classList.add("active");
+    overlay.classList.add("active");
+	menuToggle.classList.add("active");
+};
+
+closeSidebar.onclick = overlay.onclick = () => {
+    sidebar.classList.remove("active");
+    overlay.classList.remove("active");
+	menuToggle.classList.remove("active");
+};
+
+function toggleDropdown(id, el) {
+    const dropdown = document.getElementById(id);
+    const icon = el.querySelector("i");
+
+    if (dropdown.style.maxHeight) {
+        dropdown.style.maxHeight = null;
+        icon.style.transform = "rotate(0deg)";
+    } else {
+        dropdown.style.maxHeight = dropdown.scrollHeight + "px";
+        icon.style.transform = "rotate(180deg)";
+    }
+}
+</script>
+
+
+<script>
+const menuToggle = document.getElementById("menuToggle");
+const sidebar = document.getElementById("sidebar");
+const overlay = document.getElementById("overlay");
+const closeSidebar = document.getElementById("closeSidebar");
+
+menuToggle.onclick = () => {
+    sidebar.classList.add("active");
+    overlay.classList.add("active");
+	menuToggle.classList.add("active");
+};
+
+closeSidebar.onclick = overlay.onclick = () => {
+    sidebar.classList.remove("active");
+    overlay.classList.remove("active");
+	menuToggle.classList.remove("active");
+};
+
+function toggleDropdown(id, el) {
+    const dropdown = document.getElementById(id);
+    const icon = el.querySelector("i");
+
+    if (dropdown.style.maxHeight) {
+        dropdown.style.maxHeight = null;
+        icon.style.transform = "rotate(0deg)";
+    } else {
+        dropdown.style.maxHeight = dropdown.scrollHeight + "px";
+        icon.style.transform = "rotate(180deg)";
+    }
+}
+</script>	
+
+
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+<section class="about-hero-refined">
+    <div class="canvas-container">
+        <svg viewBox="0 0 800 400" preserveAspectRatio="none" style="width: 100%; height: 100%;">
+            <path class="svg-path-v2" d="M0,200 Q200,50 400,200 T800,200" />
+        </svg>
+        <div class="moving-element">
+            <i class="fa-solid fa-paper-plane"></i>
+        </div>
+    </div> 
+
+    <div class="container-fluid">
+        <div class="content-wrapper">
+            <div class="hero-main">
+                <div class="badge-premium">
+                    <span class="dot"></span>
+                    <span class="badge-text">Professional Excellence </span>
+                </div>
+                
+                <h1 class="headline-premium">
+                    Excellence in <span class="highlight-red">Regulatory</span> <br>& Compliance Advisory.
+                </h1>
+                
+                <p class="subtext-premium">
+                    Alliance Associates is built on the pillars of <strong>integrity and transparency</strong>, 
+                    enabling enterprises to navigate the Indian regulatory landscape with 
+                    unwavering confidence.
+                </p>
+                
+                <div class="mission-grid-premium">
+                    <div class="mission-pill"><i class="fa-solid fa-shield-halved"></i> Expert Advisory</div>
+                    <div class="mission-pill"><i class="fa-solid fa-microscope"></i> Statutory Precision</div>
+                    <div class="mission-pill"><i class="fa-solid fa-gavel"></i> Transparent Governance</div>
+                    <div class="mission-pill"><i class="fa-solid fa-handshake-angle"></i> Ethical Compliance</div>
+                </div>
+            </div>
+
+            <div class="stats-glass-container">
+                <div class="stat-glass-card">
+                    <div class="stat-icon"><i class="fa-solid fa-earth-asia"></i></div>
+                    <h3 class="stat-val">PAN India</h3>
+                    <p class="stat-label">Strategic Presence</p>
+                </div>
+                <div class="stat-glass-card">
+                    <div class="stat-icon"><i class="fa-solid fa-user-check"></i></div>
+                    <h3 class="stat-val">Expert</h3>
+                    <p class="stat-label">Risk Validation</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="trust-stripe-v2">
+    <div class="container">
+        <div class="trust-container">
+            <div class="trust-card">
+                <div class="trust-icon-box"><i class="fa-solid fa-award"></i></div>
+                <div class="trust-info">
+                    <span>Our Commitment</span>
+                    <strong>Professional Integrity</strong>
+                </div>
+            </div>
+            <div class="trust-card">
+                <div class="trust-icon-box"><i class="fa-solid fa-scale-balanced"></i></div>
+                <div class="trust-info">
+                    <span>Our Philosophy</span>
+                    <strong>Regulatory Clarity</strong>
+                </div>
+            </div>
+            <div class="trust-card">
+                <div class="trust-icon-box"><i class="fa-solid fa-handshake"></i></div>
+                <div class="trust-info">
+                    <span>Our Promise</span>
+                    <strong>Lifecycle Support</strong>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+:root {
+    --nav-navy: #050a12;
+    --alliance-red: #d30a11;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+.about-hero-refined {
+    position: relative;
+    height: 65vh; /* Target 60vh-70vh height */
+    min-height: 480px; /* Ensures content doesn't overlap on smaller heights */
+    background: var(--nav-navy);
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+    color: #fff;
+    padding: 0 5%;
+}
+
+.container-fluid { width: 100%; max-width: 1400px; margin: 0 auto; }
+
+.content-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    z-index: 10;
+    gap: 30px;
+}
+
+/* Badge & Typography */
+.badge-premium {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: var(--glass-bg);
+    border: 1px solid var(--glass-border);
+    padding: 6px 14px;
+    border-radius: 50px;
+    margin-bottom: 20px;
+}
+
+.badge-premium .dot {
+    width: 8px; height: 8px;
+    background: var(--alliance-red);
+    border-radius: 50%;
+    box-shadow: 0 0 10px var(--alliance-red);
+}
+
+.badge-text { font-size: 0.7rem; text-transform: uppercase; letter-spacing: 2px; font-weight: 700; color: rgba(255,255,255,0.8); }
+
+.headline-premium { font-size: 3rem; line-height: 1.1; font-weight: 800; margin-bottom: 20px; }
+.highlight-red { color: var(--alliance-red); }
+.subtext-premium { font-size: 1.05rem; line-height: 1.6; color: rgba(255,255,255,0.7); max-width: 580px; margin-bottom: 30px; }
+
+/* Mission Grid */
+.mission-grid-premium { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+.mission-pill { display: flex; align-items: center; gap: 10px; font-size: 0.85rem; color: rgba(255,255,255,0.9); }
+.mission-pill i { color: var(--alliance-red); }
+
+/* Glass Stat Cards */
+.stats-glass-container { display: flex; flex-direction: column; gap: 15px; }
+.stat-glass-card {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(10px);
+    border: 1px solid var(--glass-border);
+    padding: 20px;
+    border-radius: 12px;
+    width: 200px;
+    text-align: center;
+}
+.stat-icon { font-size: 1.4rem; color: var(--alliance-red); margin-bottom: 8px; }
+.stat-val { font-size: 1.5rem; font-weight: 800; margin: 0; }
+.stat-label { font-size: 0.7rem; text-transform: uppercase; color: rgba(255,255,255,0.5); }
+
+/* SVG Background Animation */
+.canvas-container {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    opacity: 0.2; z-index: 1;
+}
+.svg-path-v2 { fill: none; stroke: #fff; stroke-width: 2; stroke-dasharray: 10, 10; }
+.moving-element {
+    position: absolute; top: 0; left: 0; color: var(--alliance-red); font-size: 1.5rem;
+    offset-path: path("M0,200 Q200,50 400,200 T800,200");
+    animation: flight 8s infinite linear;
+}
+
+@keyframes flight {
+    0% { offset-distance: 0%; opacity: 0; }
+    10% { opacity: 1; }
+    90% { opacity: 1; }
+    100% { offset-distance: 100%; opacity: 0; }
+}
+
+/* Trust Stripe */
+.trust-stripe-v2 { background: #080f1a; padding: 30px 0; border-top: 1px solid var(--glass-border); }
+.trust-container { display: flex; justify-content: space-around; gap: 20px; }
+.trust-card { display: flex; align-items: center; gap: 12px; }
+.trust-icon-box {
+    width: 45px; height: 45px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    color: var(--alliance-red); font-size: 1.2rem;
+}
+.trust-info span { display: block; font-size: 0.65rem; text-transform: uppercase; color: rgba(255,255,255,0.5); letter-spacing: 1px; }
+.trust-info strong { font-size: 0.95rem; color: #fff; }
+
+@media (max-width: 992px) {
+    .about-hero-refined { height: auto; padding: 60px 5%; }
+    .content-wrapper { flex-direction: column; text-align: center; }
+    .mission-grid-premium { justify-content: center; }
+    .stats-glass-container { flex-direction: row; }
+    .trust-container { flex-direction: column; gap: 25px; align-items: center; }
+}
+</style>
+
+
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<section class="who-we-are">
+    <div class="container">
+        <div class="story-grid">
+            
+            <div class="story-content gs-reveal-left">
+                <span class="story-tag">Our Philosophy</span>
+                <h2 class="story-title">Simplifying Complexity, Enabling Growth.</h2>
+                
+                <p class="story-text">
+                    Alliance Associates was established with a simple philosophy — <strong>businesses deserve clarity, not confusion.</strong>
+                </p>
+                
+                <p class="story-text">
+                    Founded to simplify the intricate landscape of compliance, we focus on providing <strong>clarity over complexity.</strong> We move beyond mere form-filling, adopting an <strong>advisory-first mindset</strong> that prioritizes professional accountability and strategic governance.
+                </p>
+
+                <p class="story-text">
+                    We work closely with founders, professionals, and enterprises to structure compliance, taxation, and regulatory responsibilities in a way that supports <strong>long-term business stability.</strong>
+                </p>
+            </div>
+
+            <div class="story-graphic gs-reveal-right">
+                <div class="abstract-design">
+                    <div class="circle-ring"></div>
+                    <div class="floating-line red-line"></div>
+                    <div class="floating-line navy-line"></div>
+                    <div class="brand-center">
+                        <i class="fa-solid fa-scale-balanced"></i>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<style>
+    :root {
+        --alliance-navy: #050a12;
+        --alliance-red: #d30a11;
+        --soft-gray: #fcfcfc;
+    }
+
+    .who-we-are {
+        padding: 120px 5%;
+        background-color: #fff;
+        overflow: hidden;
+        font-family: 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    .story-grid {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 80px;
+        align-items: center;
+    }
+
+    /* Text Content Styling */
+    .story-tag {
+        color: var(--alliance-red);
+        text-transform: uppercase;
+        font-weight: 800;
+        letter-spacing: 3px;
+        font-size: 0.85rem;
+        display: block;
+        margin-bottom: 20px;
+    }
+
+    .story-title {
+        font-size: 2.8rem;
+        color: var(--alliance-navy);
+        font-weight: 800;
+        line-height: 1.2;
+        margin-bottom: 35px;
+        letter-spacing: -1px;
+    }
+
+    .story-text {
+        font-size: 1.15rem;
+        line-height: 1.8;
+        color: #444;
+        margin-bottom: 25px;
+    }
+
+    .story-text strong {
+        color: var(--alliance-navy);
+        font-weight: 700;
+    }
+
+    /* Abstract Graphic Styling */
+    .story-graphic {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .abstract-design {
+        width: 300px;
+        height: 300px;
+        position: relative;
+    }
+
+    .circle-ring {
+        width: 100%;
+        height: 100%;
+        border: 3px solid #575e63;
+        border-radius: 50%;
+        position: relative;
+    }
+
+    .brand-center {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 3rem;
+        color: var(--alliance-navy);
+        opacity: 0.7;
+    }
+
+    .floating-line {
+        position: absolute;
+        height: 2px;
+        border-radius: 2px;
+    }
+
+    .red-line {
+        width: 150px;
+        background: var(--alliance-red);
+        top: 40%;
+        right: -20px;
+        transform: rotate(-45deg);
+    }
+
+    .navy-line {
+        width: 100px;
+        background: var(--alliance-navy);
+        bottom: 30%;
+        left: -10px;
+        transform: rotate(20deg);
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 992px) {
+        .story-grid { grid-template-columns: 1fr; gap: 60px; text-align: center; }
+        .story-graphic { order: -1; }
+        .story-tag { justify-content: center; }
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        gsap.registerPlugin(ScrollTrigger);
+
+        // Text slides in from left
+        gsap.from(".gs-reveal-left", {
+            scrollTrigger: {
+                trigger: ".who-we-are",
+                start: "top 75%",
+            },
+            x: -100,
+            opacity: 0,
+            duration: 1.2,
+            ease: "power3.out"
+        });
+
+        // Graphic fades in from right
+        gsap.from(".gs-reveal-right", {
+            scrollTrigger: {
+                trigger: ".who-we-are",
+                start: "top 75%",
+            },
+            x: 100,
+            opacity: 0,
+            duration: 1.5,
+            ease: "power2.out"
+        });
+
+        // Subtle floating animation for the abstract lines
+        gsap.to(".floating-line", {
+            y: 15,
+            duration: 3,
+            repeat: -1,
+            yoyo: true,
+            stagger: 0.5,
+            ease: "sine.inOut"
+        });
+    });
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<section class="premium-vmv-section">
+    <div class="vmv-bg-overlay"></div>
+    <div class="vmv-bg-image"></div>
+
+    <div class="container">
+        <div class="vmv-wrapper">
+            <div class="vmv-nav">
+                <div class="nav-item active" data-index="0">
+                    <span class="nav-num">01</span>
+                    <span class="nav-label">Our Values</span>
+                </div>
+                <div class="nav-item" data-index="1">
+                    <span class="nav-num">02</span>
+                    <span class="nav-label">Our Vision</span>
+                </div>
+                <div class="nav-item" data-index="2">
+                    <span class="nav-num">03</span>
+                    <span class="nav-label">Our Mission</span>
+                </div>
+                <div class="nav-progress-bar">
+                    <div class="nav-progress-fill"></div>
+                </div>
+            </div>
+
+            <div class="vmv-content-box">
+                <div class="vmv-slide active">
+                    <h2 class="slide-title">Built on <span>Integrity</span></h2>
+                    <p class="slide-desc">
+                        Professional integrity, transparency, and accountability form the foundation of Alliance Associates. 
+                        We prioritize ethical advisory and long-term stability to ensure our clients navigate complex regulations with absolute confidence.
+                    </p>
+                    <div class="slide-tag">#ProfessionalAccountability</div>
+                </div>
+
+                <div class="vmv-slide">
+                    <h2 class="slide-title">Focused on <span>Excellence</span></h2>
+                    <p class="slide-desc">
+                        To be India's most trusted partner in business excellence by leading with integrity. 
+                        We aim to empower every founder with risk-free validation, ensuring regulatory requirements become a springboard for long-term growth rather than a hurdle.
+                    </p>
+                    <div class="slide-tag">#StrategicPresence</div>
+                </div>
+
+                <div class="vmv-slide">
+                    <h2 class="slide-title">Clarity Over <span>Complexity</span></h2>
+                    <p class="slide-desc">
+                        To consistently provide structured compliance, taxation, and governance solutions with statutory precision. 
+                        We are committed to delivering clarity over complexity, supporting businesses from initial formation through to complex third-party audits.
+                    </p>
+                    <div class="slide-tag">#StatutoryPrecision</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+:root {
+    --alliance-navy: #050a12;
+    --alliance-red: #d30a11;
+    --glass-bg: rgba(255, 255, 255, 0.05);
+    --glass-border: rgba(255, 255, 255, 0.1);
+}
+
+.premium-vmv-section {
+    position: relative;
+    height: 100vh;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    background: var(--alliance-navy);
+    overflow: hidden;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    color: #fff;
+}
+
+.vmv-bg-image {
+    position: absolute;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background-image: url('https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1400');
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.4) grayscale(0.5);
+    z-index: 1;
+    transition: transform 1.5s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.vmv-bg-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 70% 50%, rgba(211, 10, 17, 0.1) 0%, transparent 70%);
+    z-index: 2;
+}
+
+.vmv-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 100px;
+    z-index: 10;
+    position: relative;
+}
+
+/* Sidebar Navigation */
+.vmv-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    position: relative;
+    padding-left: 20px;
+}
+
+.nav-item {
+    cursor: pointer;
+    opacity: 0.4;
+    transition: 0.4s;
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.nav-item.active { opacity: 1; transform: translateX(10px); }
+.nav-num { font-weight: 800; color: var(--alliance-red); font-size: 1.2rem; }
+.nav-label { text-transform: uppercase; letter-spacing: 2px; font-weight: 700; font-size: 0.9rem; }
+
+.nav-progress-bar {
+    position: absolute;
+    left: 0; top: 0; height: 100%; width: 2px;
+    background: rgba(255,255,255,0.1);
+}
+
+.nav-progress-fill {
+    height: 33.33%; width: 100%;
+    background: var(--alliance-red);
+    transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* Content Box */
+.vmv-content-box {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    padding: 80px;
+    border-radius: 4px;
+    width: 700px;
+    min-height: 450px;
+    position: relative;
+    box-shadow: 0 40px 100px rgba(0,0,0,0.4);
+}
+
+.vmv-slide {
+    position: absolute;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(30px);
+    transition: 0.6s;
+    padding-right: 40px;
+}
+
+.vmv-slide.active {
+    position: relative;
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.slide-title { font-size: 3.5rem; font-weight: 800; margin-bottom: 25px; line-height: 1.1; }
+.slide-title span { color: var(--alliance-red); }
+.slide-desc { font-size: 1.2rem; line-height: 1.8; color: rgba(255,255,255,0.8); margin-bottom: 30px; }
+.slide-tag { color: var(--alliance-red); font-weight: 800; font-size: 0.8rem; letter-spacing: 1px; }
+
+@media (max-width: 992px) {
+    .vmv-wrapper { flex-direction: column; gap: 50px; }
+    .vmv-nav { flex-direction: row; padding: 0; }
+    .vmv-content-box { width: 100%; padding: 40px; }
+    .slide-title { font-size: 2.5rem; }
+}
+
+
+
+
+
+
+</style>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const navItems = document.querySelectorAll('.nav-item');
+    const slides = document.querySelectorAll('.vmv-slide');
+    const progressFill = document.querySelector('.nav-progress-fill');
+    const bgImage = document.querySelector('.vmv-bg-image');
+    
+    const bgImages = [
+        'https://images.unsplash.com/photo-1507679799987-c73779587ccf?q=80&w=1400',
+        'https://images.unsplash.com/photo-1454165833767-027ffea9e778?q=80&w=1400',
+        'https://images.unsplash.com/photo-1521791136064-7986c2920216?q=80&w=1400'
+    ];
+
+    function updateSlide(index) {
+        // Update Nav items
+        navItems.forEach(item => item.classList.remove('active'));
+        navItems[index].classList.add('active');
+
+        // Update Slides
+        slides.forEach(slide => slide.classList.remove('active'));
+        slides[index].classList.add('active');
+
+        // Update Progress
+        progressFill.style.transform = `translateY(${index * 100}%)`;
+
+        // Update Background with zoom effect
+        bgImage.style.backgroundImage = `url('${bgImages[index]}')`;
+        bgImage.style.transform = 'scale(1.1)';
+        setTimeout(() => { bgImage.style.transform = 'scale(1)'; }, 100);
+    }
+
+    navItems.forEach(item => {
+        item.addEventListener('click', () => {
+            const index = parseInt(item.getAttribute('data-index'));
+            updateSlide(index);
+        });
+    });
+
+    // Auto-rotation every 6 seconds
+    let current = 0;
+    setInterval(() => {
+        current = (current + 1) % 3;
+        updateSlide(current);
+    }, 6000);
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<section class="alliance-process">
+    <div class="container">
+        <div class="process-header">
+            <span class="process-badge">The Path to Excellence</span>
+            <h2 class="process-title">How We Work</h2>
+            <div class="header-line-wrap">
+                <span class="navy-line"></span>
+                <span class="red-line"></span>
+            </div>
+            <p class="process-micro-copy">No pressure. No unnecessary services. Clear communication at every stage.</p>
+        </div>
+
+        <div class="timeline-wrapper">
+            <div class="timeline-line">
+                <div class="timeline-progress"></div>
+            </div>
+
+            <div class="process-step" id="step-1">
+                <div class="step-marker">01</div>
+                <div class="step-content">
+                    <h3>Understand Your Requirement</h3>
+                    <p>We begin by analyzing your specific business stage—whether it's a new <strong>Proprietorship</strong> or a <strong>PVT LTD</strong> formation. We listen to your goals before suggesting a structure.</p>
+                </div>
+                <div class="step-visual">
+                    <i class="fa-solid fa-comments-dollar"></i>
+                </div>
+            </div>
+
+            <div class="process-step" id="step-2">
+                <div class="step-marker">02</div>
+                <div class="step-content">
+                    <h3>Clear Guidance & Scope</h3>
+                    <p>You receive a comprehensive <strong>Document Required</strong> list and a transparent consulting fee structure. No hidden charges, just clear professional mapping.</p>
+                </div>
+                <div class="step-visual">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                </div>
+            </div>
+
+            <div class="process-step" id="step-3">
+                <div class="step-marker">03</div>
+                <div class="step-content">
+                    <h3>Execute with Compliance Focus</h3>
+                    <p>Our team handles the <strong>legal, financial, and operational foundations.</strong>We manage your GST, MSME, and RoC filings with <strong>Regulatory Accuracy</strong>.</p>
+                </div>
+                <div class="step-visual">
+                    <i class="fa-solid fa-file-signature"></i>
+                </div>
+            </div>
+
+            <div class="process-step" id="step-4">
+                <div class="step-marker">04</div>
+                <div class="step-content">
+                    <h3>Ongoing Support as Required</h3>
+                    <p>We provide long-term <strong>compliance management</strong>, from monthly <strong>GST returns</strong> to <strong>Third Party Audits</strong>. We grow with you as your business scales.</p>
+                </div>
+                <div class="step-visual">
+                    <i class="fa-solid fa-arrows-spin"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    :root {
+        --alliance-navy: #050a12;
+        --alliance-red: #d30a11;
+        --soft-gray: #f9f9f9;
+    }
+
+    .alliance-process {
+        padding: 120px 5%;
+        background-color: #fff;
+        font-family: 'Segoe UI', sans-serif;
+        overflow: hidden;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; }
+
+    /* Header */
+    .process-header { text-align: center; margin-bottom: 100px; }
+    .process-badge { color: var(--alliance-red); font-weight: 700; text-transform: uppercase; letter-spacing: 4px; font-size: 0.85rem; }
+    .process-title { font-size: 3rem; font-weight: 800; color: var(--alliance-navy); margin: 15px 0; }
+    .header-line-wrap { display: flex; justify-content: center; gap: 8px; margin-bottom: 25px; }
+    .navy-line { width: 60px; height: 4px; background: var(--alliance-navy); }
+    .red-line { width: 40px; height: 4px; background: var(--alliance-red); }
+    .process-micro-copy { color: #555; font-size: 1.1rem; font-weight: 500; font-style: italic; }
+
+    /* Timeline Structure */
+    .timeline-wrapper { position: relative; padding: 40px 0; }
+    
+    .timeline-line {
+        position: absolute;
+        left: 50%;
+        top: 0;
+        bottom: 0;
+        width: 4px;
+        background: #eee;
+        transform: translateX(-50%);
+        z-index: 1;
+    }
+
+    .timeline-progress {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 0%; /* Animated by GSAP */
+        background: linear-gradient(to bottom, var(--alliance-navy), var(--alliance-red));
+    }
+
+    /* Process Steps */
+    .process-step {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 100px;
+        position: relative;
+        z-index: 2;
+        width: 100%;
+    }
+
+    .process-step:nth-child(even) { flex-direction: row-reverse; }
+
+    .step-content {
+        width: 42%;
+        background: #fff;
+        padding: 40px;
+        border: 1px solid #eee;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+        transition: 0.3s;
+    }
+
+    .process-step:hover .step-content { border-color: var(--alliance-red); box-shadow: 0 15px 40px rgba(5,10,18,0.08); }
+
+    .step-marker {
+        width: 60px;
+        height: 60px;
+        background: var(--alliance-navy);
+        color: #fff;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 800;
+        font-size: 1.2rem;
+        border: 6px solid #fff;
+        position: absolute;
+        left: 50%;
+        transform: translateX(-50%);
+    }
+
+    .process-step:hover .step-marker { background: var(--alliance-red); }
+
+    .step-visual {
+        width: 42%;
+        display: flex;
+        justify-content: center;
+        font-size: 5rem;
+        color: rgba(5, 10, 18, 0.05);
+        transition: 0.5s;
+    }
+
+    .process-step:hover .step-visual { color: rgba(247, 5, 13, 0.7); transform: scale(1.5); }
+
+    .step-content h3 { color: var(--alliance-navy); margin-bottom: 15px; font-weight: 800; }
+    .step-content p { color: #666; line-height: 1.7; font-size: 0.95rem; }
+
+
+	*, *::before, *::after {
+    box-sizing: border-box;
+}
+
+
+   @media (max-width: 1024px) {
+
+    /* Prevent horizontal overflow */
+    .alliance-process {
+        overflow-x: hidden;
+    }
+
+    .timeline-line {
+        left: 24px;
+    }
+
+    .step-marker {
+        left: 24px;
+    }
+
+    .process-step,
+    .process-step:nth-child(even) {
+        flex-direction: column;
+        align-items: flex-start;
+        padding-left: 64px;   /* visual spacing */
+        padding-right: 0;     /* IMPORTANT */
+        width: 100%;
+    }
+
+    .step-content,
+    .step-visual {
+        width: 100%;
+        max-width: 100%;      /* IMPORTANT */
+    }
+
+    .step-content {
+        padding: 28px;        /* slightly tighter for mobile */
+    }
+
+    .step-visual {
+        margin-top: 24px;
+        justify-content: flex-start;
+    }
+}
+
+/* =====================================
+   AUTO-ACTIVE STEP (MOBILE & TABLET)
+===================================== */
+@media (max-width: 1024px) {
+
+    .process-step.is-active .step-content {
+        border-color: var(--alliance-red);
+        box-shadow: 0 15px 40px rgba(5,10,18,0.08);
+    }
+
+    .process-step.is-active .step-marker {
+        background: var(--alliance-red);
+    }
+
+    .process-step.is-active .step-visual {
+        color: rgba(211, 10, 17, 0.12);
+        transform: scale(1.05);
+    }
+}
+
+
+
+
+    
+</style>
+
+<script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    // Animate the central progress line as user scrolls
+    gsap.to(".timeline-progress", {
+        height: "100%",
+        ease: "none",
+        scrollTrigger: {
+            trigger: ".timeline-wrapper",
+            start: "top 70%",
+            end: "bottom 70%",
+            scrub: 1
+        }
+    });
+
+    // Animate each step entering
+    const steps = gsap.utils.toArray(".process-step");
+    steps.forEach((step, i) => {
+        gsap.from(step, {
+            opacity: 0,
+            y: 50,
+            duration: 1,
+            scrollTrigger: {
+                trigger: step,
+                start: "top 85%",
+                toggleActions: "play none none reverse"
+            }
+        });
+    });
+</script>
+
+<script>
+/* =====================================
+   AUTO-HIGHLIGHT ON SCROLL (MOBILE/TAB)
+===================================== */
+document.addEventListener("DOMContentLoaded", () => {
+
+    if (window.innerWidth > 1024) return;
+
+    const steps = document.querySelectorAll(".process-step");
+
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+
+                steps.forEach(step => step.classList.remove("is-active"));
+                entry.target.classList.add("is-active");
+            }
+        });
+    }, {
+        threshold: 0.5   // 50% visible = active
+    });
+
+    steps.forEach(step => observer.observe(step));
+});
+</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="alliance-professional-choice">
+    <div class="container">
+        <div class="section-header-v3">
+            <span class="v3-tag">Our Differentiators</span>
+            <h2 class="v3-title">Why Choose <span>Alliance Associates?</span></h2>
+            <div class="v3-divider"></div>
+        </div>
+
+        <div class="choice-grid">
+            <div class="choice-item">
+                <div class="choice-icon-box">
+                    <i class="fa-solid fa-file-signature"></i>
+                </div>
+                <div class="choice-text">
+                    <h3>Statutory Precision</h3>
+                    <p>We maintain strict protocols for RoC filings and annual reporting to ensure your business governance is beyond reproach.</p>
+                </div>
+            </div>
+
+            <div class="choice-item">
+                <div class="choice-icon-box">
+                    <i class="fa-solid fa-magnifying-glass-chart"></i>
+                </div>
+                <div class="choice-text">
+                    <h3>Advisory-First</h3>
+                    <p>Moving beyond mere form-filling to provide strategic advisory that supports your long-term business stability.</p>
+                </div>
+            </div>
+
+            <div class="choice-item">
+                <div class="choice-icon-box">
+                    <i class="fa-solid fa-shield-check"></i>
+                </div>
+                <div class="choice-text">
+                    <h3>Risk Validation</h3>
+                    <p>Ensuring transparency and control through independent third-party evaluations and simulated mock drills.</p>
+                </div>
+            </div>
+
+            <div class="choice-item">
+                <div class="choice-icon-box">
+                    <i class="fa-solid fa-map-location-dot"></i>
+                </div>
+                <div class="choice-text">
+                    <h3>PAN India Support</h3>
+                    <p>Providing foundational legal and operational structures for startups and enterprises nationwide.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+:root {
+    --alliance-navy: #050a12;
+    --alliance-red: #d30a11;
+    --text-body: #555555;
+    --bg-light: #fdfdfd;
+}
+
+.alliance-professional-choice {
+    padding: 120px 0;
+    background-color: #fff;
+    font-family: 'Segoe UI', Roboto, sans-serif;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* Header Styling */
+.section-header-v3 {
+    text-align: center;
+    margin-bottom: 80px;
+}
+
+.v3-tag {
+    color: var(--alliance-red);
+    text-transform: uppercase;
+    font-weight: 800;
+    letter-spacing: 3px;
+    font-size: 0.85rem;
+    display: block;
+    margin-bottom: 15px;
+}
+
+.v3-title {
+    font-size: 3rem;
+    color: var(--alliance-navy);
+    font-weight: 800;
+    margin-bottom: 25px;
+}
+
+.v3-title span { color: var(--alliance-red); }
+
+.v3-divider {
+    width: 60px;
+    height: 4px;
+    background: var(--alliance-navy);
+    margin: 0 auto;
+    border-radius: 2px;
+}
+
+/* Grid Styling */
+.choice-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 40px;
+}
+
+.choice-item {
+    display: flex;
+    gap: 25px;
+    padding: 40px;
+    background: var(--bg-light);
+    border: 1px solid #f0f0f0;
+    transition: all 0.4s ease;
+    border-radius: 4px;
+}
+
+.choice-item:hover {
+    background: #fff;
+    box-shadow: 0 20px 50px rgba(5, 10, 18, 0.05);
+    border-color: var(--alliance-navy);
+    transform: translateY(-5px);
+}
+
+.choice-icon-box {
+    flex-shrink: 0;
+    width: 60px;
+    height: 60px;
+    background: var(--alliance-navy);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    border-radius: 4px;
+    transition: background 0.3s ease;
+}
+
+.choice-item:hover .choice-icon-box {
+    background: var(--alliance-red);
+}
+
+.choice-text h3 {
+    font-size: 1.4rem;
+    color: var(--alliance-navy);
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.choice-text p {
+    font-size: 1rem;
+    line-height: 1.7;
+    color: var(--text-body);
+    margin: 0;
+}
+
+@media (max-width: 992px) {
+    .choice-grid { grid-template-columns: 1fr; }
+    .v3-title { font-size: 2.2rem; }
+}
+</style>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+<section class="alliance-final-cta">
+    <div class="container">
+        <div class="cta-glass-panel">
+            <div class="cta-logo-wrap">
+                <img src="img/widbg.jpeg" alt="Alliance Logo" class="cta-logo-spin">
+            </div>
+
+            <div class="cta-content">
+                <h2 class="cta-headline">Let’s Discuss the Right Way Forward</h2>
+                <p class="cta-text">
+                    Whether you’re starting, managing, or protecting your business, our team will guide you with <strong>clarity and confidence</strong>.
+                </p>
+
+                <div class="cta-action-group">
+    <a href="javascript:void(0)" class="btn-consultation" onclick="triggerFinalConsultation()">
+        Request Consultation
+    </a>
+    <div class="cta-micro-copy">
+        <span class="micro-item"><i class="fa-solid fa-clock-rotate-left"></i> Response within 24 working hours</span>
+        <span class="divider">|</span>
+        <span class="micro-item"><i class="fa-solid fa-user-shield"></i> Confidentiality assured </span>
+    </div>
+</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    :root {
+        --alliance-navy: #050a12;
+        --alliance-red: #d30a11;
+        --alliance-white: #ffffff;
+    }
+
+    .alliance-final-cta {
+        padding: 100px 5%;
+        background-color: #f9f9f9;
+        font-family: 'Segoe UI', sans-serif;
+    }
+
+    .container { max-width: 1300px; margin: 0 auto; }
+
+    .cta-glass-panel {
+        background: var(--alliance-white);
+        padding: 80px 40px;
+        text-align: center;
+        border-radius: 4px;
+        box-shadow: 0 20px 50px rgba(5, 10, 18, 0.05);
+        border: 1px solid #eee;
+        position: relative;
+        overflow: hidden;
+    }
+
+    /* Subtle Rotating Logo Decoration */
+    .cta-logo-wrap {
+        margin-bottom: 30px;
+        perspective: 1000px;
+    }
+
+    .cta-logo-spin {
+        height: 80px;
+        animation: logoRotate 12s infinite linear;
+    }
+
+    @keyframes logoRotate {
+        from { transform: rotateY(0deg); }
+        to { transform: rotateY(360deg); }
+    }
+
+    .cta-headline {
+        font-size: 2.8rem;
+        color: var(--alliance-navy);
+        font-weight: 800;
+        margin-bottom: 20px;
+        letter-spacing: -0.5px;
+    }
+
+    .cta-text {
+        font-size: 1.2rem;
+        color: #555;
+        max-width: 700px;
+        margin: 0 auto 40px;
+        line-height: 1.6;
+    }
+
+    .btn-consultation {
+        display: inline-block;
+        background: var(--alliance-navy);
+        color: #fff;
+        text-decoration: none;
+        padding: 18px 45px;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        font-size: 0.9rem;
+        transition: 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
+        border: 2px solid var(--alliance-navy);
+    }
+
+    .btn-consultation:hover {
+        background: #fff;
+		color: var(--alliance-navy);
+        border-color: var(--alliance-navy);
+        box-shadow: 0 10px 25px rgba(211, 10, 17, 0.3);
+        transform: translateY(-3px);
+    }
+
+    .cta-micro-copy {
+        margin-top: 25px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 15px;
+        color: #888;
+        font-size: 0.85rem;
+        font-weight: 600;
+    }
+
+    .micro-item i {
+        color: var(--alliance-red);
+        margin-right: 5px;
+    }
+
+    .divider { color: #ddd; }
+
+    @media (max-width: 768px) {
+        .cta-headline { font-size: 2rem; }
+        .cta-micro-copy { flex-direction: column; gap: 10px; }
+        .divider { display: none; }
+    }
+</style>
+
+<script>
+function triggerFinalConsultation() {
+    // Strategic contact info based on company details
+    const whatsappNumber = "919623694076"; // Your Direct Line
+    const emailRecipient = "allianceassociates11@gmail.com"; // Official Email
+    
+    // Structured message content
+    const subject = encodeURIComponent("Final Inquiry: Strategic Business Consultation");
+    const body = encodeURIComponent("Hello Alliance Associates,\n\nI am interested in discussing the right way forward for my business. Please provide a focused regulatory review.\n\nRegards.");
+
+    // Action 1: Open WhatsApp
+    const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${body}`;
+    window.open(whatsappUrl, '_blank');
+
+    // Action 2: Open Email Client (Simultaneously)
+    const mailtoUrl = `mailto:${emailRecipient}?subject=${subject}&body=${body}`;
+    window.location.href = mailtoUrl;
+}
+</script>
+
+
+
+
+
+
+
+
+<footer class="alliance-footer">
+    <div class="footer-top">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col brand-col">
+                    <div class="footer-logo">
+                        <img src="img/Allince.png" alt="Alliance Associates">
+                        <div class="footer-brand-text">
+                            <span class="top">Alliance</span>
+                            <span class="bottom">Associates</span>
+                        </div>
+                    </div>
+                    <p class="footer-mission">
+                        Your strategic partner for business excellence. We handle the legal, financial, and operational foundations so you can focus on building your empire.
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fa-brands fa-linkedin-in"></i></a>
+                        <a href="#"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#"><i class="fa-brands fa-x-twitter"></i></a>
+                        <a href="#"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Core Services</h4>
+                    <ul>
+                        <li><a href="cf.html">Company Formation</a></li>
+                        <li><a href="acct.html">Accounting & ITR</a></li>
+                        <li><a href="gst.html">GST Return</a></li>
+                        <li><a href="mock.html">Mock Drills & Audits</a></li>
+                        <li><a href="roc.html">RoC Fillings</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Get In Touch</h4>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-envelope"></i>
+                        <a href="mailto:allianceassociates11@gmail.com">allianceassociates11@gmail.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-phone"></i>
+                        <a href="tel:+919623694076">+91 962 369 4076</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-globe"></i>
+                        <a href="http://allianceassociates.com" target="_blank">allianceassociates.com</a>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Shop No 2, Vighnaharta Heritage,<br>SN 15/20/21,Ambegaon BK,<br>
+						 Pune 411046, MH</span>
+                    </div>
+                    <!-- <div class="contact-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Bavdhan, Pune 412115, MH</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Shirwal 412801, MH</span>
+                    </div>
+                    <div class="contact-item">
+                        <i class="fa-solid fa-location-dot"></i>
+                        <span>Ahilyanagar 414111, MH</span>
+                    </div> -->
+                </div>
+
+                <div class="footer-col">
+                    <h4>Stay Updated</h4>
+                    <p>Get notified about the latest 2026 regulatory updates.</p>
+                    <form class="footer-form">
+                        <input type="email" placeholder="Email Address" required>
+                        <button type="submit"><i class="fa-solid fa-paper-plane"></i></button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+      <div class="footer-bottom">
+        <div class="container">
+            <div class="bottom-flex">
+                <p>&copy; 2026 Alliance Associates. All Rights Reserved.</p>
+                <div class="dw"><a href="https://dwi4u.com/">Developed By DW INNOVATION PVT. LTD.</a></div>
+                <div class="bottom-links">
+                    <a href="#">Privacy Policy</a>
+                    <a href="#">Terms of Service</a>
+                    <a href="#">Sitemap</a>
+                </div>
+                
+            </div>
+        </div>
+    </div>
+</footer>
+
+<style>
+    .alliance-footer {
+        background-color: #050a12; /* Brand Navy */
+        color: #fff;
+        padding-top: 80px;
+        font-family: 'Segoe UI', Roboto, sans-serif;
+    }
+
+    .footer-top { padding-bottom: 60px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+
+    .footer-grid {
+        display: grid;
+        grid-template-columns: 1.5fr 1fr 1.2fr 1.2fr;
+        gap: 40px;
+    }
+
+    .footer-logo { display: flex; align-items: center; margin-bottom: 25px; }
+    .footer-logo img { height: 60px; margin-right: 15px; }
+    .footer-brand-text { display: flex; flex-direction: column; line-height: 1; }
+    .footer-brand-text .top { font-size: 22px; font-weight: 800; letter-spacing: 1px; }
+    .footer-brand-text .bottom { font-size: 22px; color: #fbfbfb; font-weight: 800; }
+
+    .footer-mission { color: rgba(255,255,255,0.6); line-height: 1.7; font-size: 0.95rem; margin-bottom: 25px; }
+
+    .social-links { display: flex; gap: 15px; }
+    .social-links a {
+        width: 35px; height: 35px; background: rgba(255,255,255,0.05);
+        display: flex; align-items: center; justify-content: center;
+        color: #fff; text-decoration: none; transition: 0.3s; border-radius: 50%;
+    }
+    .social-links a:hover { background: #d30a11; transform: translateY(-3px); }
+
+    .footer-col h4 {
+        font-size: 1.1rem; font-weight: 700; margin-bottom: 25px;
+        position: relative; padding-bottom: 10px;
+    }
+    .footer-col h4::after {
+        content: ''; position: absolute; left: 0; bottom: 0;
+        width: 30px; height: 2px; background: #d30a11;
+    }
+
+    .footer-col ul { list-style: none; padding: 0; }
+    .footer-col ul li { margin-bottom: 12px; }
+    .footer-col ul li a { color: rgba(255,255,255,0.6); text-decoration: none; transition: 0.3s; font-size: 0.95rem; }
+    .footer-col ul li a:hover { color: #ffffff; 
+        padding-left: 5px; }
+
+    .contact-item { display: flex; align-items: center; gap: 12px; margin-bottom: 15px; color: rgba(255,255,255,0.6); }
+    .contact-item i { color: #d30a11; font-size: 1rem; }
+    .contact-item a { color: inherit; text-decoration: none; transition: 0.3s; }
+    .contact-item a:hover { color: #fff; }
+
+    .footer-form { display: flex; margin-top: 20px; }
+    .footer-form input {
+        background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1);
+        padding: 12px; color: #fff; width: 100%; outline: none;
+    }
+    .footer-form button {
+        background: #d30a11; border: none; padding: 0 20px; color: #fff; cursor: pointer; transition: 0.3s;
+    }
+    .footer-form button:hover { background: #b3080e; }
+
+    .footer-bottom { padding: 30px 0; background: #03070d; font-size: 0.85rem; color: rgba(255,255,255,0.4); }
+    .bottom-flex { display: flex; justify-content: space-between; align-items: center; }
+    .bottom-links a { color: inherit; text-decoration: none; margin-left: 20px; transition: 0.3s; }
+    .bottom-links a:hover { color: #fff; }
+
+    .footer-bottom .dw a {
+    color: rgba(255,255,255,0.6);;            /* Set text color to white */
+    text-decoration: none;     /* Remove the underline */
+    transition: opacity 0.3s;  /* Optional: smooth transition for hover */
+}
+
+.footer-bottom .dw a:hover {
+    opacity: 1;              /* Optional: slight fade on hover for interactivity */
+    color: #ffffff;            /* Keep it white on hover */
+}
+
+    @media (max-width: 992px) {
+        .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 600px) {
+        .footer-grid { grid-template-columns: 1fr; }
+        .bottom-flex { flex-direction: column; gap: 15px; text-align: center; }
+        .bottom-links a { margin: 0 10px; }
+    }
+</style>
+
+
+
+<!-- FLOATING WHATSAPP -->
+<!-- PREMIUM FLOATING WHATSAPP BUTTON WITH CUSTOM SVG -->
+<a href="https://wa.me/9623694076" target="_blank" class="whatsapp-btn">
+
+  <!-- YOUR SVG ICON INSERTED HERE -->
+  <svg viewBox="0 0 32 32" width="40" xmlns="http://www.w3.org/2000/svg">
+    <path fill-rule="evenodd" clip-rule="evenodd"
+      d="M16 31C23.732 31 30 24.732 30 17C30 9.26801 23.732 3 16 3C8.26801 3 2 9.26801 2 17C2 19.5109 2.661 21.8674 3.81847 23.905L2 31L9.31486 29.3038C11.3014 30.3854 13.5789 31 16 31ZM16 28.8462C22.5425 28.8462 27.8462 23.5425 27.8462 17C27.8462 10.4576 22.5425 5.15385 16 5.15385C9.45755 5.15385 4.15385 10.4576 4.15385 17C4.15385 19.5261 4.9445 21.8675 6.29184 23.7902L5.23077 27.7692L9.27993 26.7569C11.1894 28.0746 13.5046 28.8462 16 28.8462Z"
+      fill="#BFC8D0"/>
+    <path
+      d="M28 16C28 22.6274 22.6274 28 16 28C13.4722 28 11.1269 27.2184 9.19266 25.8837L5.09091 26.9091L6.16576 22.8784C4.80092 20.9307 4 18.5589 4 16C4 9.37258 9.37258 4 16 4C22.6274 4 28 9.37258 28 16Z"
+      fill="url(#paint0_linear_87_7264)"/>
+    <path fill-rule="evenodd" clip-rule="evenodd"
+      d="M16 30C23.732 30 30 23.732 30 16C30 8.26801 23.732 2 16 2C8.26801 2 2 8.26801 2 16C2 18.5109 2.661 20.8674 3.81847 22.905L2 30L9.31486 28.3038C11.3014 29.3854 13.5789 30 16 30ZM16 27.8462C22.5425 27.8462 27.8462 22.5425 27.8462 16C27.8462 9.45755 22.5425 4.15385 16 4.15385C9.45755 4.15385 4.15385 9.45755 4.15385 16C4.15385 18.5261 4.9445 20.8675 6.29184 22.7902L5.23077 26.7692L9.27993 25.7569C11.1894 27.0746 13.5046 27.8462 16 27.8462Z"
+      fill="#ffffff"/>
+    <path
+      d="M12.5 9.49989C12.1672 8.83131 11.6565 8.8905 11.1407 8.8905C10.2188 8.8905 8.78125 9.99478 8.78125 12.05C8.78125 13.7343 9.52345 15.578 12.0244 18.3361C14.438 20.9979 17.6094 22.3748 20.2422 22.3279C22.875 22.2811 23.4167 20.0154 23.4167 19.2503C23.4167 18.9112 23.2062 18.742 23.0613 18.696C22.1641 18.2654 20.5093 17.4631 20.1328 17.3124C19.7563 17.1617 19.5597 17.3656 19.4375 17.4765C19.0961 17.8018 18.4193 18.7608 18.1875 18.9765C17.9558 19.1922 17.6103 19.083 17.4665 19.0015C16.9374 18.7892 15.5029 18.1511 14.3595 17.0426C12.9453 15.6718 12.8623 15.2001 12.5959 14.7803C12.3828 14.4444 12.5392 14.2384 12.6172 14.1483C12.9219 13.7968 13.3426 13.254 13.5313 12.9843C13.7199 12.7145 13.5702 12.305 13.4803 12.05C13.0938 10.953 12.7663 10.0347 12.5 9.49989Z"
+      fill="white"/>
+    <defs>
+      <linearGradient id="paint0_linear_87_7264" x1="26.5" y1="7" x2="4" y2="28" gradientUnits="userSpaceOnUse">
+        <stop stop-color="#5BD066"/>
+        <stop offset="1" stop-color="#27B43E"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+</a>
+
+<style>
+/* Floating WhatsApp – Premium Look */
+.whatsapp-btn {
+  position: fixed;
+  right: 22px;
+  bottom: 28px;
+  width: 70px;
+  height: 70px;
+  background: #25D366;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+  cursor: pointer;
+
+  /* Glow */
+  box-shadow: 0 0 20px rgba(37, 211, 102, 0.65),
+              0 0 40px rgba(37, 211, 102, 0.35);
+
+  animation: float 3s ease-in-out infinite,
+             pulse 2.4s ease-out infinite;
+  transition: 0.3s ease;
+}
+
+/* Hover FX */
+.whatsapp-btn:hover {
+  transform: scale(1.2) translateY(-4px);
+  box-shadow: 0 0 30px rgba(37, 211, 102, 0.9),
+              0 0 65px rgba(37, 211, 102, 0.5);
+}
+
+/* Floating animation */
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+/* Glow pulse */
+@keyframes pulse {
+  0% { box-shadow: 0 0 22px rgba(37, 211, 102, 0.55); }
+  50% { box-shadow: 0 0 38px rgba(37, 211, 102, 0.85); }
+  100% { box-shadow: 0 0 22px rgba(37, 211, 102, 0.55); }
+}
+
+/* Ripple Background */
+.whatsapp-btn::after {
+  content: "";
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  background: rgba(37, 211, 102, 0.25);
+  z-index: -1;
+  animation: ripple 2.2s infinite ease-out;
+}
+
+@keyframes ripple {
+  0% { transform: scale(1); opacity: .7; }
+  100% { transform: scale(1.7); opacity: 0; }
+}
+</style>
+
+
+
+
+
+</body>
+</html>
